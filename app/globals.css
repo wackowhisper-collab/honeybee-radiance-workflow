@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0b;
+  --foreground: #f5f3ee;
+
+  --card: #111113;
+  --card-foreground: #f5f3ee;
+
+  --muted: #161618;
+  --muted-foreground: #8a8780;
+
+  --border: #232325;
+
+  /* Citrine / sovereign gold accent */
+  --accent: #d9a521;
+  --accent-foreground: #0a0a0b;
+
+  --positive: #6db98f;
+  --critical: #d96a4a;
+
+  --radius: 0.5rem;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  background-color: var(--background);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 165, 33, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(217, 165, 33, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 165, 33, 0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-ticker {
+  animation: ticker 0.4s ease-out;
+}
